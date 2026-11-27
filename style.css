@@ -1,0 +1,245 @@
+/*Här ändrar jag bakgrundsfärg på hela sidan samt tar bort marginaler*/
+body{
+    margin: 0;
+    background-color: #B5ACA3;
+}
+
+/*Detta lägger jag in för att ändra färg, typsnitt och storlek på h1-rubrikerna */
+h1{
+    color:#7E2230;
+    font-family: 'Viaoda Libre', serif;
+    font-size: 60px;
+}
+
+/* Jag vill ha texten i headern lite mer centrerat och lägger därför in margin på 200px samt att texten ska vara centrerad */
+.intro-text {
+    margin-left: 200px;
+    text-align: center;
+}
+
+/* Ändrar typsnitt och storlek på h2-rubrikerna*/
+h2{
+    font-family: 'Viaoda Libre', serif;
+    font-size: 40px;
+}
+
+/* Ändrar typsnitt på all brödtext*/
+p {
+    font-family: 'Agave Pro', arial, sans-serif;
+}
+
+
+.intro{ 
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 40px;
+}
+
+header.intro { /* För att lägga till en bild via CSS */
+    background-image: url("bilder/illustration.png");
+    background-size: 500px;
+    background-position: right center;
+    background-repeat: no-repeat;
+    padding-right: 530px; /* Skapar utrymme mellan bild och text */
+    padding-top: 100px; /* Skapar utrymme från toppen till bilden */
+    position: relative;
+}
+
+.bildtext { /* För att kunna ha en referens till bilden */
+    position: absolute;
+    right: 20px;
+    bottom: -30px; /* Så texten inte hamnar på illustrationen */
+    font-size: 12px;
+    color: black;
+}
+
+/* Detta ändrar texten som presenterar kakorna i navigationen */
+.nav-intro {
+    text-align: center;
+    color:#7E2230;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+/* ul-listan i nav-menyn vill jag ha i en rad så då lägger jag in detta */
+.nav-menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap; /*Det blev först en hel lång rad som inte blev bra, så la in detta så att det hamnar under */
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.nav-menu li {
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    background-color: transparent;
+    padding: 0;
+}
+
+/* Detta styr bilderna i nav-menyn */
+.nav-menu img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover; /*jag har cover för att bilderna ska bli samma storlek i rutorna*/
+    border: 2px solid #7E2230; /* För att få röd ram runt bilderna */
+    border-radius: 15px; /* Skapar rundade kanter på bilderna */
+    padding: 10px;
+    background-color: #B5ACA3;
+    transition: transform 0.3s ease;
+}
+
+/* Följande är för att få namnen på kakorna som knappar */
+.nav-menu span {
+    background-color: #7E2230; /* Röda rutor */
+    color: white; /* Vit text */
+    padding: 10px 20px;
+    margin-top: 10px;
+    position: sticky;
+    top: 0;
+}
+
+.nav-menu a { /* Texten i rutorna */
+    color: white;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* För att bilderna ska förstoras när man har musen ovanpå */
+.nav-menu a:hover img {
+    transform: scale(1.15);
+}
+
+/* För att få en linje som delar upp innehållet vid bildalbumet */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: darkgreen; 
+}
+
+.divider::before, 
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: darkgreen
+}
+
+/* Följande är för att lägga till ett bildalbum */
+
+.bildalbum { /* För att skapa bakgrunden bakom bilderna */
+    background-color: #7E2230;
+    color: white;
+    padding: 50px;
+    margin: 100px auto;
+    border-radius: 20px;
+    max-width: 1000px;
+}
+
+.bildalbum h2 { /* För att ändra texten "Album" */
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.bild-grid { /* För att få som ett "rutnät" med bilderna */
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.bild-grid figure { /* För att få texten centrerat under bilderna */
+    margin: 0;
+    text-align: center;
+}
+
+.bild-grid img { /* Detta styr bilderna i albumet och gör att de är fyrkantiga & samma storlek */
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.bild-grid figcaption { /* Texten under bilderna i albumet */
+    margin-top: 10px;
+    color: white;
+    font-size: 16px;
+}
+
+/* Följande är för recepten */
+.recept {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin: 100px auto;
+    max-width: 1100px;
+    padding: 40px;
+}
+
+.recept h2 { /* För att få alla rubriker i röd färg */
+    color: #7E2230;
+}
+
+/* För att få varannat recept på motsatt sida samt en ram runt dem */
+.omvand {
+    flex-direction: row-reverse;
+    border: 4px solid #7E2230;
+}
+
+/* Bildernas plats i recepten*/
+.recept figure {
+    width: 40%;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/*Utseende och storlek på bilderna*/
+.recept img {
+    margin-bottom: 20px;
+    border-radius: 15px;
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+}
+
+.recept-text {
+    flex: 1;
+}
+
+footer { /* Styr footern*/
+    text-align: center;
+    background-color:#7E2230; /* Gör att det blir röd bakgrund */
+    color: white;
+    padding: 20px;
+}
+
+footer ul {
+    display: inline-block;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.back-to-top { /* Knapp som gör att man hela tiden kan gå tillbaka till toppen */
+    position: fixed; /* Att den hela tiden är med på sidan */
+    bottom: 25px;
+    right: 25px;
+    color: white; /* färg på text */
+    background-color: #7E2230; 
+    padding: 18px 18px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.back-to-top:hover { /* Gör att det blir annan röd färg när man har musen på knappen */
+    background-color:#5A1D22
+}
